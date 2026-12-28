@@ -24,7 +24,7 @@ import { useToast } from '@/hooks/use-toast'
 import { useAuth } from '@/contexts/AuthContext'
 import { registerDigitalSignature, getCompany } from '@/services/agroService'
 import { canSignAsRT, canSignAsRE, canSignAsRQ } from '@/lib/permissions'
-import { PA_ANEXOS, PA_ORG } from './paAnexosData'
+import { PA_ANEXOS } from './paAnexosData'
 import type { Company, DigitalSignatureRecord } from '@/types/agro'
 
 interface PaAnexoPdfModalProps {
@@ -53,7 +53,7 @@ export function PaAnexoPdfModal({ open, onOpenChange, anexoId }: PaAnexoPdfModal
 
   useEffect(() => {
     if (!open) return
-    getCompanyProfile()
+    getCompany()
       .then(setCompany)
       .catch(() => setCompany(null))
     try {
@@ -64,7 +64,13 @@ export function PaAnexoPdfModal({ open, onOpenChange, anexoId }: PaAnexoPdfModal
     }
   }, [open])
 
-  if (!anexo) return null
+  useEffect(() => {
+    if (open && !anexo) {
+      onOpenChange(false)
+    }
+  }, [open, anexo, onOpenChange])
+
+  if (!open || !anexo) return null
 
   const isFullySigned = Boolean(assinaturas.rt && assinaturas.rq)
   const canRT = canSignAsRT(userRole)

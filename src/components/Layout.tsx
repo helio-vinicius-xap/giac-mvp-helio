@@ -184,7 +184,7 @@ export default function Layout() {
     if (p.startsWith('/empresa')) return 'Cadastro da Empresa Fabricante (SIPEAGRO/MAPA)'
     if (p.startsWith('/assinatura')) return 'Gestão da Assinatura e Faturamento (Asaas)'
     if (p.startsWith('/admin')) return 'Painel Super Admin Master'
-    return 'Gestão Agro APPCC'
+    return 'GIAC — Gestão Inteligente de Auto Controles'
   }
 
   return (
@@ -199,10 +199,10 @@ export default function Layout() {
             </div>
             <div>
               <h1 className="text-lg font-bold font-['Sora'] tracking-tight text-white leading-tight">
-                Gestão Agro
+                GIAC
               </h1>
-              <span className="text-xs font-medium text-emerald-200/90 tracking-wide uppercase">
-                APPCC • IN 04/2007
+              <span className="block text-xs font-medium text-amber-100/80 tracking-wide leading-tight">
+                Gestão Inteligente de Auto Controles
               </span>
             </div>
           </div>
@@ -354,7 +354,12 @@ export default function Layout() {
                   <div className="h-8 w-8 rounded-lg bg-[#D9A404] flex items-center justify-center text-[#1B4332]">
                     <Wheat className="h-5 w-5" />
                   </div>
-                  <span className="font-bold text-base font-['Sora']">Gestão Agro</span>
+                  <span className="leading-tight">
+                    <span className="font-bold text-base font-['Sora'] block">GIAC</span>
+                    <span className="block text-[10px] text-amber-100/80 tracking-wide">
+                      Gestão Inteligente de Auto Controles
+                    </span>
+                  </span>
                 </div>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
@@ -605,7 +610,7 @@ export default function Layout() {
           {/* Minimalist Agro Footer */}
           <footer className="mt-12 text-center text-xs text-[#6B6B6B] py-4 border-t border-[#E2DCCF]">
             <p>
-              © {new Date().getFullYear()} Gestão Agro Documental • Sistema de Autocontroles para
+              © {new Date().getFullYear()} GIAC • Gestão Inteligente de Auto Controles para
               Alimentação Animal (IN 04/2007 MAPA & Decreto 12.031/2024). v2.4.0
             </p>
           </footer>

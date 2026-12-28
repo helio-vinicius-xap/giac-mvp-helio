@@ -26,7 +26,7 @@ export default function Login() {
       await login(email, password)
       toast({
         title: 'Acesso autorizado',
-        description: 'Bem-vindo ao sistema Gestão Agro APPCC.',
+        description: 'Bem-vindo ao GIAC — Gestão Inteligente de Auto Controles.',
       })
       navigate('/')
     } catch (err: any) {
@@ -61,8 +61,9 @@ export default function Login() {
           <div className="mx-auto mb-3 h-14 w-14 rounded-2xl bg-[#D9A404] flex items-center justify-center text-[#1B4332] shadow-lg">
             <Wheat className="h-8 w-8 stroke-[2.2]" />
           </div>
-          <h1 className="text-2xl font-bold font-['Sora'] tracking-tight">Gestão Agro APPCC</h1>
-          <p className="text-xs text-emerald-100/90 mt-1">
+          <h1 className="text-2xl font-bold font-['Sora'] tracking-tight">GIAC</h1>
+          <p className="text-xs text-amber-100/90 mt-1">Gestão Inteligente de Auto Controles</p>
+          <p className="text-[10px] text-emerald-100/90 mt-1">
             Autocontrole e Qualidade na Alimentação Animal • IN 04/2007
           </p>
         </div>
