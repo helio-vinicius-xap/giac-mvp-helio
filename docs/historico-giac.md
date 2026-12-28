@@ -6,7 +6,7 @@
 **Stack:** React + Vite + TypeScript + Tailwind (SPA) com backend PocketBase (Skip Cloud).
 **Idioma:** pt-BR. Estética do agro brasileiro (verdes/âmbar).
 **Acesso master:** helio@dpharma.com.br / Skip@Pass
-**Versão atual:** v0.0.30
+**Versão atual:** v0.0.38
 
 ---
 
@@ -124,6 +124,25 @@
 - **Menu lateral reordenado/renomeado** (desktop e mobile, com teste automatizado travando a ordem): 1) Visão Geral; 2) Qualificação de Fornecedores; 3) Auto Controles (Pops); 4) Rotinas e Programação; seguem Registros, Auditorias, Rastreabilidade, Não Conformidades, Treinamentos, Documentos, Trilha de Auditoria, Empresa (SIPEAGRO), Assinatura e Painel Super Admin.
 - **Causa do 401 na zeragem:** rotas registradas com `routerAdd` no PocketBase sem `$apis.requireAuth()` não processavam o token JWT — `authRecord` nulo e rejeição imediata. Corrigido em `master_reset_data.js` e `create_test_organization.js` (extração via `c.auth || c.get('authRecord')`, role defensivo, corpo com fallbacks, zeragem em `$app.runInTransaction`, evento MASTER_RESET_ALL_DATA na trilha com nome do executor).
 - Validado ponta a ponta com a credencial master (dados de teste apagados — comportamento esperado).
+
+### v0.0.31 → v0.0.37 — POPs 02/05, portal, assinaturas e correções
+
+- Módulo do Auto Controle 02 (Limpeza e Higienização) com banco próprio (setores, produtos, equipamentos, matriz) e formulário F-LIMPEZA-01.
+- Aba de Prevenção da Contaminação Cruzada no Auto Controle 05 com os 6 métodos da IN 04/2007, assináveis.
+- Portal do Fornecedor público (pré-cadastro online com validação interna) e serviço de convites por token.
+- Assinatura digital (Gov.br / ICP-Brasil PFX) com endpoint `/backend/v1/assinaturas/registrar` e hierarquia GIAC no backend.
+- Correções de permissões, importação SIPEAGRO e nomenclatura em vários módulos.
+
+### v0.0.38 — Módulo Plano de Amostragem (concluído) + rebrand GIAC
+
+- **Novo módulo "Plano de Amostragem" (/plano-amostragem)** com 5 abas:
+  - **Planos:** CRUD de planos com vínculo a matéria-prima de fornecedor homologado do POP 01 (Anexo II) ou a produto fabricado; frequência (por lote/diária/semanal/mensal); regra √N de amostragem em sacas (N = nº de sacas → √N incrementos); ponto/tipo/conservação/prazo; cada plano gerado mantém item próprio no cronograma (Rotinas e Programação, código PA-01).
+  - **Parâmetros:** limites (mín./máx./texto), método de análise e norma de referência por plano.
+  - **Colheitas:** fichas com cadeia de custódia (nº, lote interno/fornecedor, data, responsável, amostra, conservação) e status.
+  - **Laudos:** avaliação crítica com nº de laudo, laboratório, parâmetro, resultado × limite, conclusão e classificação do desvio; laudo não conforme abre Não Conformidade automaticamente e **bloqueia o lote na Rastreabilidade** (lote liberável após reavaliação).
+  - **Anexos I–V:** documentos normativos do plano em PDF imprimível com régua de assinaturas (execução + RT/RE + RQ), assináveis com registro digital (Gov.br / ICP-Brasil).
+- **Rebrand "Gestão Agro" → "GIAC — Gestão Inteligente de Auto Controles":** sidebar desktop e mobile, login, tela de carregamento e index.html (title/meta).
+- Integrações: coleções `pa_*` (migration 0018), trilha de auditoria em todas as operações, bloqueio de lote consultável pela Rastreabilidade.
 
 ---
 

@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Activity,
   Beaker,
   CheckCircle2,
   ClipboardList,
-  Eye,
   FileText,
   FlaskConical,
   FlaskRound,
@@ -12,13 +11,11 @@ import {
   Loader2,
   Lock,
   Plus,
-  Printer,
   ShieldCheck,
   Sprout,
   Trash2,
   TriangleAlert,
   Unlock,
-  X,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -62,13 +59,13 @@ import {
   listarParametros,
   listarPlanos,
   obterResumoDashboard,
+  atualizarPlano,
   registrarLaudo,
   type FrequenciaPlano,
   type ParametroPlanoItem,
   type PlanoAmostragemItem,
   type ResumoDashboardPA,
 } from '@/services/planoAmostragemService'
-import { classificarRisco, NIVEIS, ROTULO_CLASSE, type Nivel } from '@/lib/planoAmostragem'
 import { canEditPopStructure } from '@/lib/permissions'
 import { PaAnexoPdfModal } from '@/components/pa/PaAnexoPdfModal'
 import { PA_ANEXOS } from '@/components/pa/paAnexosData'
@@ -514,6 +511,7 @@ function AbaPlanos({
         <PlanoFormModal
           plano={planoEditando}
           fornecedores={fornecedores}
+          podeGerenciar={podeGerenciar}
           onClose={() => setModalAberto(false)}
           onSaved={async () => {
             setModalAberto(false)
@@ -538,11 +536,13 @@ function AbaPlanos({
 function PlanoFormModal({
   plano,
   fornecedores,
+  podeGerenciar,
   onClose,
   onSaved,
 }: {
   plano: PlanoAmostragemItem | null
   fornecedores: FornecedorPaasoMini[]
+  podeGerenciar: boolean
   onClose: () => void
   onSaved: () => Promise<void>
 }) {
@@ -613,7 +613,7 @@ function PlanoFormModal({
         is_ativo: ativo,
       }
       if (plano?.id) {
-        await atualizarPlanoImport(plano.id, data)
+        await atualizarPlano(plano.id, data)
         toast({ title: 'Plano atualizado' })
       } else {
         await criarPlano(data)
@@ -1607,6 +1607,7 @@ function LaudoModal({
     medida_preventiva: '',
     prazo: '',
     responsavel_avaliacao: user?.name || '',
+    aprovacao_rt: '',
     data_avaliacao: new Date().toISOString().split('T')[0],
   })
 
@@ -1838,6 +1839,19 @@ function LaudoModal({
                 className="h-9 text-xs"
               />
             </div>
+          </div>
+
+          <div className="space-y-1">
+            <Label htmlFor="ld-rt" className="text-xs font-semibold text-stone-700">
+              Aprovação RT/RE
+            </Label>
+            <Input
+              id="ld-rt"
+              value={form.aprovacao_rt}
+              onChange={(e) => set('aprovacao_rt', e.target.value)}
+              placeholder="Nome do RT/RE que aprova a avaliação"
+              className="h-9 text-xs"
+            />
           </div>
         </div>
 

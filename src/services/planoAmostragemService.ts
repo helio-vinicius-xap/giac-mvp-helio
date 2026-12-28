@@ -9,6 +9,7 @@ export type ColecaoPA =
   | 'pa_matriz_risco'
   | 'pa_grade_sensibilidade'
   | 'pa_sequenciamentos'
+  | 'pa_limpezas_linha'
   | 'pa_colheitas'
   | 'pa_planos'
   | 'pa_parametros'

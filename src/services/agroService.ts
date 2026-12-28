@@ -202,7 +202,7 @@ export const getRecordPdfData = async (id: string) => {
 
 // Custom endpoint: Digital Signatures (PFX or Gov.br)
 export const registerDigitalSignature = async (payload: {
-  tipo_alvo: 'procedure' | 'record'
+  tipo_alvo: 'procedure' | 'record' | 'pa_anexo'
   id_alvo: string
   papel: 'RT' | 'RQ' | 'RE' | 'Direcao' | 'CQ' | string
   metodo: 'pfx' | 'gov_br' | 'imagem' | string

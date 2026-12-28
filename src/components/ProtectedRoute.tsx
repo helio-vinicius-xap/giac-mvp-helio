@@ -12,7 +12,7 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
         <div className="flex flex-col items-center gap-3">
           <div className="h-10 w-10 border-4 border-[#2D6A4F] border-t-transparent rounded-full animate-spin" />
           <p className="text-xs font-semibold text-[#2D6A4F] font-['Sora']">
-            Carregando sistema Gestão Agro...
+            Carregando sistema GIAC...
           </p>
         </div>
       </div>
